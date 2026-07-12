@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Highlighter AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">✨ Image Highlighter</div>
+            <div class="badges">
+                <span class="badge">В браузере (AI)</span>
+                <span class="badge performance-badge" id="timeBadge" style="display: none;"></span>
+            </div>
+        </header>
+        
+        <div class="main-layout">
+            <aside class="sidebar">
+                <div class="panel">
+                    <h3>Загрузить фото</h3>
+                    <label class="upload-btn" id="dropZone">
+                        <input type="file" id="fileInput" accept="image/*,.heic" hidden>
+                        <span class="upload-icon">📁</span> Выбрать файл
+                    </label>
+                    <p class="hint">Поддерживаются форматы: JPG, PNG, HEIC, BMP (до 15 Мпк)</p>
+                </div>
+
+                <div class="panel process-panel" id="processPanel">
+                    <h3 id="statusText">Ожидание...</h3>
+                    <progress id="progressBar" value="0" max="100"></progress>
+                    <button id="abortBtn" class="danger-btn" disabled>Отменить обработку</button>
+                </div>
+
+                <div class="panel metrics-panel" id="metricsPanel" style="display: none;">
+                    <h3>Статистика (AI)</h3>
+                    <div class="metric-row"><span>Инференс:</span> <strong id="valInference">0 мс</strong></div>
+                    <div class="metric-row"><span>Рендеринг:</span> <strong id="valProcessing">0 мс</strong></div>
+                    <div class="metric-row"><span>Всего:</span> <strong id="valTotal">0 мс</strong></div>
+                    
+                    <h3 style="margin-top: 15px;">Параметры цветокоррекции</h3>
+                    <div class="metric-row"><span>Яркость:</span> <strong id="valBrightness">1.00</strong></div>
+                    <div class="metric-row"><span>Контраст:</span> <strong id="valContrast">1.00</strong></div>
+                    <div class="metric-row"><span>Насыщенность:</span> <strong id="valSaturation">1.00</strong></div>
+
+                    <a id="downloadBtn" class="upload-btn" style="margin-top: 20px; text-decoration: none; text-align: center; display: block;" download="enhanced.jpg">⬇ Скачать результат</a>
+                </div>
+            </aside>
+
+            <main class="viewer-area">
+                <div class="viewer-container" id="viewerContainer">
+                    <div class="placeholder" id="placeholder">
+                        <div class="placeholder-icon">🖼️</div>
+                        <p>Загрузите фото для обработки</p>
+                    </div>
+                    
+                    <div class="slider-wrapper" id="sliderWrapper" style="display: none;">
+                        <img id="imageBefore" class="image-before" alt="До">
+                        <img id="imageAfter" class="image-after" alt="После">
+                        <div class="slider-handle" id="sliderHandle">
+                            <div class="slider-line"></div>
+                            <div class="slider-button">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 5h4m-4 7h4m-4 7h4"/></svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <section class="static-benchmarks">
+            <div class="panel">
+                <h3 style="text-align: center; margin-bottom: 20px;">Оценка качества работы (Сравнение с эталоном)</h3>
+                <p class="hint" style="text-align: center; margin-bottom: 30px;">
+                    Слева — результат работы модели (Model Output), справа — оригинальный снимок высокой освещенности из датасета (High Quality Ground Truth).
+                </p>
+
+                <div class="benchmark-grid">
+
+                    <div class="benchmark-item">
+                        <div class="static-slider-wrapper">
+                            <img src="/samples/1_model.png" class="image-before" alt="Модель">
+                            <img src="/samples/1_high.png" class="image-after" alt="Эталон">
+                            <div class="slider-handle">
+                                <div class="slider-line"></div>
+                                <div class="slider-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 5h4m-4 7h4m-4 7h4"/></svg></div>
+                            </div>
+                        </div>
+                        <p class="benchmark-label">Фото 1</p>
+                    </div>
+
+
+                    <div class="benchmark-item">
+                        <div class="static-slider-wrapper">
+                            <img src="/samples/2_model.png" class="image-before" alt="Модель">
+                            <img src="/samples/2_high.png" class="image-after" alt="Эталон">
+                            <div class="slider-handle">
+                                <div class="slider-line"></div>
+                                <div class="slider-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 5h4m-4 7h4m-4 7h4"/></svg></div>
+                            </div>
+                        </div>
+                        <p class="benchmark-label">Фото 2</p>
+                    </div>
+
+
+                    <div class="benchmark-item">
+                        <div class="static-slider-wrapper">
+                            <img src="/samples/5_model.png" class="image-before" alt="Модель">
+                            <img src="/samples/5_high.png" class="image-after" alt="Эталон">
+                            <div class="slider-handle">
+                                <div class="slider-line"></div>
+                                <div class="slider-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 5h4m-4 7h4m-4 7h4"/></svg></div>
+                            </div>
+                        </div>
+                        <p class="benchmark-label">Фото 5</p>
+                    </div>
+
+
+                    <div class="benchmark-item">
+                        <div class="static-slider-wrapper">
+                            <img src="/samples/39_model.png" class="image-before" alt="Модель">
+                            <img src="/samples/39_high.png" class="image-after" alt="Эталон">
+                            <div class="slider-handle">
+                                <div class="slider-line"></div>
+                                <div class="slider-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 5h8m-8 7h8m-8 7h8M3 5h4m-4 7h4m-4 7h4"/></svg></div>
+                            </div>
+                        </div>
+                        <p class="benchmark-label">Фото 39</p>
+                    </div>
+                </div>
+
+                <div class="conclusion-box" style="margin-top: 30px; padding: 20px; background: rgba(16, 185, 129, 0.1); border-left: 4px solid #10b981; border-radius: 8px;">
+                    <strong style="font-size: 1.1rem; display: block; margin-bottom: 8px; color: #10b981;">Вывод:</strong> 
+                    <span style="font-size: 0.95rem; line-height: 1.5; display: block;">Модель справляется неплохо. Если сравнить с оригинальными светлыми фотками, результат получается очень похожим. Нейронка хорошо вытягивает тени и делает норм цвета, при этом фотки не пересвечиваются.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{"thumbs": {"off": 0, "shape": [6, 3, 224, 224]}, "feats": {"off": 903168, "shape": [6, 169]}, "rawOut": {"off": 904182, "shape": [6, 3]}, "params": {"off": 904200, "shape": [6, 3]}, "mu0": {"off": 904218, "shape": [6]}, "applyInput": {"off": 904224, "shape": [6, 3, 24, 16]}, "applyOutput": {"off": 911136, "shape": [6, 3, 24, 16]}}

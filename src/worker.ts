@@ -210,7 +210,7 @@ async function warmup() {
         const canvas = new OffscreenCanvas(224, 224);
         const { feats } = computeFeatures(canvas);
         tf.tidy(() => {
-            const tensor = tf.browser.fromPixels(canvas)
+            const tensor = tf.browser.fromPixels(canvas as any)
                 .toFloat()
                 .div(tf.scalar(255))
                 .expandDims();
@@ -267,7 +267,7 @@ self.onmessage = async (event) => {
 
             const startInference = performance.now();
             const parameters = tf.tidy(() => {
-                const tensor = tf.browser.fromPixels(thumbnailCanvas)
+                const tensor = tf.browser.fromPixels(thumbnailCanvas as any)
                     .toFloat()
                     .div(tf.scalar(255))
                     .expandDims();

@@ -107,9 +107,10 @@ const abortControllers = new Map<string, AbortController>();
 
 async function loadModel() {
     if (!runner) {
-        const manifestRes = await fetch(`/model/model.json?v=${Date.now()}`);
+        const baseUrl = import.meta.env.BASE_URL;
+        const manifestRes = await fetch(`${baseUrl}model/model.json?v=${Date.now()}`);
         const manifest = await manifestRes.json();
-        const binRes = await fetch(`/model/model.bin?v=${Date.now()}`);
+        const binRes = await fetch(`${baseUrl}model/model.bin?v=${Date.now()}`);
         const binBuf = await binRes.arrayBuffer();
         
         let float32: Float32Array;
